@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScriptForge — Motivational YouTube Script Prompt Engine. Generate structured AI prompts for Claude and ChatGPT.">
+  <meta property="og:title" content="ScriptForge v2">
+  <meta property="og:description" content="Motivational Script Prompt Engine for YouTube creators.">
+  <meta property="og:type" content="website">
+  <title>ScriptForge v2 — Motivational Script Engine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="bg-grid"></div>
+  <div class="bg-radial bg-r1"></div>
+  <div class="bg-radial bg-r2"></div>
+  <div class="bg-radial bg-r3"></div>
+  <div class="noise"></div>
+</div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="logo-group">
+      <div class="logo-icon">✦</div>
+      <div>
+        <div class="logo-text">ScriptForge</div>
+        <div class="logo-sub">Motivational Script Engine</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="badge">Copy &amp; Paste Mode</div>
+      <div class="badge badge-gold">v2</div>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- ── LEFT PANEL ── -->
+    <div class="panel-left">
+
+      <!-- Topic -->
+      <div class="field-group">
+        <div class="section-label">Topic / Subject</div>
+        <div class="input-wrap">
+          <span class="input-icon">◈</span>
+          <input type="text" id="topicInput" placeholder="e.g. Why most people never change..." />
+        </div>
+      </div>
+
+      <!-- Niche -->
+      <div class="field-group">
+        <div class="section-label">Niche</div>
+        <div class="niche-grid">
+          <div class="niche-chip active" data-niche="Stoic Philosophy">
+            <span class="chip-icon">⚖</span>Stoicism
+          </div>
+          <div class="niche-chip" data-niche="Discipline & Hard Work">
+            <span class="chip-icon">⬆</span>Discipline
+          </div>
+          <div class="niche-chip" data-niche="Shadow Work & Inner Healing">
+            <span class="chip-icon">◑</span>Shadow Work
+          </div>
+          <div class="niche-chip" data-niche="High-Value Mindset">
+            <span class="chip-icon">◆</span>HV Mindset
+          </div>
+          <div class="niche-chip" data-niche="Neuroscience of Success">
+            <span class="chip-icon">⬡</span>Neuro Success
+          </div>
+          <div class="niche-chip" data-niche="Dark Psychology">
+            <span class="chip-icon">◉</span>Dark Psych
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Duration -->
+      <div class="field-group">
+        <div class="section-label">Duration</div>
+        <div class="select-wrap">
+          <select id="durationSelect">
+            <option value="5|650">5 minutes — ~650 words</option>
+            <option value="7|900" selected>7 minutes — ~900 words</option>
+            <option value="10|1300">10 minutes — ~1300 words</option>
+            <option value="15|2000">15 minutes — ~2000 words</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <!-- Tone -->
+      <div class="field-group">
+        <div class="section-label">Tone</div>
+        <div class="select-wrap">
+          <select id="toneSelect">
+            <option value="deep, philosophical, and intense">Deep &amp; Philosophical</option>
+            <option value="calm, wise, and reflective">Calm &amp; Reflective</option>
+            <option value="urgent, raw, and brutally honest">Brutal &amp; Raw</option>
+            <option value="poetic, lyrical, and emotional">Poetic &amp; Emotional</option>
+            <option value="analytical, sharp, and intellectual">Analytical &amp; Sharp</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <!-- Audience -->
+      <div class="field-group">
+        <div class="section-label">Audience</div>
+        <div class="select-wrap">
+          <select id="audienceSelect">
+            <option value="young men aged 18-30 seeking purpose and growth">Young Men (18–30)</option>
+            <option value="people going through a life transformation">People in Transition</option>
+            <option value="ambitious individuals escaping mediocrity">Ambitious Achievers</option>
+            <option value="anyone feeling lost and searching for meaning">Seekers of Meaning</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <!-- Extra -->
+      <div class="field-group">
+        <div class="section-label">
+          Extra Instructions
+          <span style="color:var(--text-dim);font-size:0.8em">(optional)</span>
+        </div>
+        <textarea id="extraInput" placeholder="e.g. Include a story about Marcus Aurelius, open with a rhetorical question..."></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="generate-btn" onclick="generatePrompt()">
+        <div class="btn-inner">
+          <span class="btn-icon">✦</span>
+          <span>Build My Script Prompt</span>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- ── RIGHT PANEL ── -->
+    <div class="panel-right">
+
+      <div class="output-header">
+        <div class="output-title" id="outputTitle">Your prompt will appear here…</div>
+        <div class="action-row">
+          <button class="action-btn primary" id="copyBtn" onclick="copyPrompt()">
+            <span>⊕</span> Copy Prompt
+          </button>
+          <button class="action-btn" id="openClaudeBtn" onclick="openClaude()">
+            <span>↗</span> Claude
+          </button>
+          <button class="action-btn" id="openGPTBtn" onclick="openGPT()">
+            <span>↗</span> ChatGPT
+          </button>
+        </div>
+      </div>
+
+      <div class="output-body">
+
+        <!-- Placeholder -->
+        <div class="placeholder-state" id="placeholderState">
+          <div class="placeholder-visual">
+            <div class="placeholder-ring"></div>
+            <div class="placeholder-ring"></div>
+            <div class="placeholder-ring"></div>
+            <div class="placeholder-glyph">✦</div>
+          </div>
+          <div class="placeholder-text">Ready to forge your script</div>
+          <div class="placeholder-sub">
+            Configure your parameters on the left<br>and press the build button
+          </div>
+        </div>
+
+        <!-- Output -->
+        <div class="prompt-output" id="promptOutput">
+
+          <div class="how-to-use">
+            <div class="how-to-icon">✓</div>
+            <div class="how-to-content">
+              <div class="how-to-label">How to use this prompt</div>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <span>Press <strong class="hl">Copy Prompt</strong> in the header above</span>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <span>Open <strong class="hl">Claude.ai</strong> or <strong class="hl">ChatGPT</strong> in a new tab</span>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <span>Paste the prompt and press Send — your full script will be generated</span>
+                </div>
+                <div class="step">
+                  <div class="step-num">4</div>
+                  <span>Copy the script and paste it into <strong class="hl">ElevenLabs</strong> for voiceover</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-box-header">
+            <div class="prompt-box-label">Generated Prompt</div>
+            <div class="word-count" id="wordCount"></div>
+          </div>
+
+          <div class="prompt-box" id="promptBox"></div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
