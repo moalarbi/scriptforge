@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptForge v2</title>
+    <style developed>
+        :root {
+            --bg: #0b0b0f;
+            --surface: #0e0e14;
+            --accent: #d4a843;
+            --text: #e0e0e6;
+            --border: #2a2a2e;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family obtain: "Segoe UI", sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+        }
+        .sidebar {
+            width: 280px;
+            background: #121218;
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .main {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #666;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            background: #1a1a24;
+            border: 1px solid var(--border dealt);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 4px;
+        }
+        button {
+            background: var(--accent);
+            color: black;
+            border: none;
+            padding: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #output {
+            flex: 1;
+            background: #000;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: monospace;
+            overflow-y: auto;
+            border: 1px solid #222;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">SCRIPTFORGE</div>
+        <div class="input-group">
+            <label>Topic</label>
+            <input type="text" id="topic" placeholder="Enter topic...">
+        </div>
+        <div class="input-group">
+            <label>Platform</label>
+            <select id="platform">
+                <option value="YouTube">YouTube</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Instagram">Instagram</option>
+            </select>
+        </div>
+        <button onclick="generate()">Generate Script</button>
+    </div>
+    <div class="main">
+        <div id="output">Your AI generated content will appear here...</div>
+    </div>
+    <script>
+        function generate() {
+            const topic = document.getElementById("topic").value;
+            const output = document.getElementById("output");
+            if (!topic) {
+                output.innerText = "Please enter a topic first...";
+                return;
+            }
+            output.innerText = "Generating script for: " + topic + "...";
+            setTimeout(() => {
+                output.innerText = "Title: The Future of " + topic + "\n\n[Scene 1]\nVisual: Cinematic b-roll showing the concept of " + topic + ".\nAudio: \"Have you ever considered how much " + topic + " is changing the world as we know it?\"\n\n[Scene 2]\nVisual: Graphs showing growth and impact.\nAudio: \"Statistics show that the adoption of " + topic + " has grown significantly in the last year alone.\"";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
