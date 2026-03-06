@@ -4,13 +4,25 @@ let selectedNiche = 'Stoic Philosophy';
 let builtPrompt = '';
 
 // Niche chip selection
-document.querySelectorAll('.niche-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.niche-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    selectedNiche = chip.dataset.niche;
+function initNicheChips() {
+  document.querySelectorAll('.niche-chip').forEach(chip => {
+    chip.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.querySelectorAll('.niche-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+      selectedNiche = this.dataset.niche;
+      console.log('Selected Niche:', selectedNiche);
+    });
   });
-});
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNicheChips);
+} else {
+  initNicheChips();
+}
 
 // ── Generate prompt ──
 function generatePrompt() {
@@ -117,6 +129,18 @@ function openClaude() { window.open('https://claude.ai', '_blank'); }
 function openGPT()    { window.open('https://chatgpt.com', '_blank'); }
 
 // ── Enter key shortcut ──
-document.getElementById('topicInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') generatePrompt();
-});
+function initEnterKey() {
+  const topicInput = document.getElementById('topicInput');
+  if (topicInput) {
+    topicInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') generatePrompt();
+    });
+  }
+}
+
+// Initialize Enter key listener
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initEnterKey);
+} else {
+  initEnterKey();
+}

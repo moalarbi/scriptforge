@@ -273,8 +273,11 @@ textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
   letter-spacing: 0.06em;
   border-radius: 3px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   text-transform: uppercase;
+  z-index: 2;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .niche-chip::before {
@@ -284,6 +287,7 @@ textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
   background: var(--gold-glow);
   opacity: 0;
   transition: opacity 0.18s;
+  pointer-events: none;
 }
 
 .niche-chip:hover { border-color: var(--gold-dim); color: var(--gold); }
@@ -301,6 +305,9 @@ textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
   display: block;
   font-size: 1rem;
   margin-bottom: 5px;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .select-wrap { position: relative; }
